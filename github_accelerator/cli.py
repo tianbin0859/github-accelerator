@@ -9,6 +9,9 @@ from .config import DEFAULT_PORT, HOSTS_PATH, GITHUB_IPS
 from .proxy import ProxyDownloader, URLConverter
 from .server import start_proxy_server
 from .hosts_manager import HostsManager
+from .cache import FileCache
+from .speed_tester import SpeedTester
+from .mirror_updater import MirrorUpdater
 
 init(autoreset=True)
 
@@ -199,6 +202,75 @@ def status():
         healthy = manager.health_check(mirror)
         status_icon = f"{Fore.GREEN}✅" if healthy else f"{Fore.RED}❌"
         print(f"{status_icon} {mirror}{Style.RESET_ALL}")
+
+
+@main.command()
+@click.option('-f', '--full', is_flag=True, help='完整测试所有镜像源')
+def speedtest(full):
+    """测试镜像源速度"""
+    print_banner()
+    
+    tester = SpeedTester()
+    
+    if full:
+        results = tester.test_all()
+        tester.print_report()
+    else:
+        # 快速测试：只测试最快的3个
+        print(f"{Fore.YELLOW}⚡ 快速测速中...{Style.RESET_ALL}\n")
+        results = tester.test_all(max_workers=3)
+        fastest = tester.get_fastest()
+        
+        if fastest:
+            print(f"{Fore.GREEN}✅ 最快镜像源: {fastest}{Style.RESET_ALL}")
+        else:
+            print(f"{Fore.RED}❌ 无可用镜像源{Style.RESET_ALL}")
+
+
+@main.command()
+@click.option('-c', '--clear', is_flag=True, help='清理缓存')
+@click.option('-s', '--stats', is_flag=True, help='查看缓存统计')
+def cache(clear, stats):
+    """管理本地缓存"""
+    print_banner()
+    
+    file_cache = FileCache()
+    
+    if clear:
+        print(f"{Fore.YELLOW}🗑️ 清理缓存中...{Style.RESET_ALL}")
+        file_cache.clear()
+        print(f"{Fore.GREEN}✅ 缓存已清理{Style.RESET_ALL}")
+    
+    elif stats:
+        print(f"{Fore.YELLOW}📊 缓存统计:{Style.RESET_ALL}")
+        s = file_cache.stats()
+        print(f"  文件数: {s['files']}")
+        print(f"  总大小: {s['total_size_mb']} MB / {s['max_size_mb']} MB")
+    
+    else:
+        print(f"{Fore.CYAN}ℹ️ 用法:{Style.RESET_ALL}")
+        print(f"  ghacc cache --clear   清理缓存")
+        print(f"  ghacc cache --stats   查看统计")
+
+
+@main.command()
+@click.option('-f', '--force', is_flag=True, help='强制更新')
+def update(force):
+    """更新镜像源列表"""
+    print_banner()
+    
+    updater = MirrorUpdater()
+    
+    print(f"{Fore.YELLOW}🔄 更新镜像源...{Style.RESET_ALL}")
+    result = updater.update(force=force)
+    
+    if result['success']:
+        if result['updated']:
+            print(f"{Fore.GREEN}✅ {result['message']}{Style.RESET_ALL}")
+        else:
+            print(f"{Fore.CYAN}ℹ️ {result['message']}{Style.RESET_ALL}")
+    else:
+        print(f"{Fore.RED}❌ 更新失败{Style.RESET_ALL}")
 
 
 if __name__ == '__main__':

@@ -3,8 +3,11 @@ from flask import Flask, request, Response, redirect
 import requests
 from .proxy import ProxyDownloader, URLConverter
 from .config import TIMEOUT
+from .web_ui import web_ui
 
 app = Flask(__name__)
+app.register_blueprint(web_ui, url_prefix='/admin')
+
 downloader = ProxyDownloader()
 converter = URLConverter()
 
@@ -21,6 +24,7 @@ def index():
         <li>在 git clone 前添加 http://127.0.0.1:8080/ 前缀</li>
     </ul>
     <p>示例: http://127.0.0.1:8080/https://github.com/user/repo.git</p>
+    <p><a href="/admin">管理面板</a></p>
     """
 
 

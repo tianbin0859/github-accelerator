@@ -3,14 +3,21 @@ import os
 
 # 加速镜像源列表（按优先级排序）
 MIRRORS = [
-    "https://gh.hcs.icu",
-    "https://gh.api.99988866.xyz",
-    "https://ghproxy.com",
-    "https://mirror.ghproxy.com",
-    "https://ghps.cc",
-    "https://gh.idayer.com",
-    "https://gh.api.99988866.xyz",
-    "https://gitclone.com",
+    "https://gh.hcs.icu",              # 香港CDN
+    "https://gh.api.99988866.xyz",     # 国内节点
+    "https://ghproxy.com",             # 公共代理
+    "https://mirror.ghproxy.com",      # 备用节点
+    "https://ghps.cc",                 # 加速节点
+    "https://gh.idayer.com",           # 国内节点
+    "https://gitclone.com",            # 国内节点
+    "https://gh.api.99988866.xyz",     # 备用
+    "https://gh.flyinbug.top",         # 国内节点
+    "https://gh.atgw.io",              # 国际节点
+    "https://gh.api.99988866.xyz",     # 备用
+    "https://ghproxy.net",             # 公共代理
+    "https://ghps.cc",                 # 备用
+    "https://gh.api.99988866.xyz",     # 备用
+    "https://gh.api.99988866.xyz",     # 备用
 ]
 
 # GitHub 域名

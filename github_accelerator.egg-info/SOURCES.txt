@@ -1,11 +1,15 @@
 README.md
 setup.py
 github_accelerator/__init__.py
+github_accelerator/cache.py
 github_accelerator/cli.py
 github_accelerator/config.py
 github_accelerator/hosts_manager.py
+github_accelerator/mirror_updater.py
 github_accelerator/proxy.py
 github_accelerator/server.py
+github_accelerator/speed_tester.py
+github_accelerator/web_ui.py
 github_accelerator.egg-info/PKG-INFO
 github_accelerator.egg-info/SOURCES.txt
 github_accelerator.egg-info/dependency_links.txt
