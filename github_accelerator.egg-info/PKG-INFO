@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: github-accelerator
+Version: 1.0.0
+Summary: GitHub 加速器 - 多镜像源自动切换
+Author: tianbin
+Requires-Python: >=3.7
+Requires-Dist: requests>=2.25.0
+Requires-Dist: flask>=2.0.0
+Requires-Dist: click>=8.0.0
+Requires-Dist: colorama>=0.4.4
+Dynamic: author
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
